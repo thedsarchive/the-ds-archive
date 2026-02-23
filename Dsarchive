@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DS & 3DS Hub</title>
+
+<style>
+
+/* --------- FRUTIGER AERO CORE --------- */
+
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #9fdcff, #c6fff2);
+  color: #003344;
+  overflow-x: hidden;
+}
+
+.background-glow {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at top left, rgba(255,255,255,0.6), transparent 60%),
+    radial-gradient(circle at bottom right, rgba(0,255,200,0.3), transparent 60%);
+  z-index: -1;
+}
+
+/* Glass Effect */
+.glass {
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 20px;
+  box-shadow:
+    0 8px 30px rgba(0, 100, 120, 0.25),
+    inset 0 1px 0 rgba(255,255,255,0.6);
+}
+
+.center {
+  text-align: center;
+  padding: 20px;
+  margin: 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+.big-button {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 15px 30px;
+  font-size: 1.2em;
+  text-decoration: none;
+  color: white;
+  background: linear-gradient(90deg, #00c6ff, #00ffcc);
+  border-radius: 30px;
+  box-shadow: 0 8px 20px rgba(0,255,200,0.4);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.big-button:hover {
+  transform: scale(1.05);
+}
+
+/* Floating Switch Button */
+.switch-btn {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  padding: 14px 22px;
+  font-weight: bold;
+  color: white;
+  background: linear-gradient(90deg, #00bfff, #00ffaa);
+  border-radius: 30px;
+  box-shadow: 0 8px 20px rgba(0,255,200,0.5);
+  cursor: pointer;
+  transition: 0.2s;
+  z-index: 100;
+}
+
+.switch-btn:hover {
+  transform: scale(1.08);
+}
+
+/* Game Grid */
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 25px;
+  padding: 40px;
+}
+
+.game-card {
+  padding: 20px;
+  text-align: center;
+}
+
+.game-card img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background-glow"></div>
+
+<!-- WELCOME PAGE -->
+<div id="welcome">
+
+  <header class="glass center">
+    <h1>DS & 3DS HUB</h1>
+    <p>Retro Future Archive</p>
+  </header>
+
+  <section class="glass center" style="padding:60px;">
+    <h2>Welcome Trainer 🌊</h2>
+    <p>
+      Explore every Nintendo DS Pokémon adventure.
+      Pixel era. Cartridge legends. Peak nostalgia.
+    </p>
+
+    <div class="big-button" onclick="showPokemon()">
+      Enter the DS Pokémon Archive
+    </div>
+  </section>
+
+</div>
+
+<!-- POKEMON PAGE -->
+<div id="pokemonPage" class="hidden">
+
+  <header class="glass center">
+    <h1>DS Pokémon Collection</h1>
+  </header>
+
+  <main class="game-grid">
+
+    <div class="glass game-card">
+      <img src="images/diamond.jpg">
+      <h3>Pokémon Diamond</h3>
+    </div>
+
+    <div class="glass game-card">
+      <img src="images/pearl.jpg">
+      <h3>Pokémon Pearl</h3>
+    </div>
+
+    <div class="glass game-card">
+      <img src="images/platinum.jpg">
+      <h3>Pokémon Platinum</h3>
+    </div>
+
+    <div class="glass game-card">
+      <img src="images/heartgold.jpg">
+      <h3>Pokémon HeartGold</h3>
+    </div>
+
+    <div class="glass game-card">
+      <img src="images/soulsilver.jpg">
+      <h3>Pokémon SoulSilver</h3>
+    </div>
+
+    <div class="glass game-card">
+      <img src="images/black.jpg">
+      <h3>Pokémon Black</h3>
+    </div>
+
+    <div class="glass game-card">
+      <img src="images/white.jpg">
+      <h3>Pokémon White</h3>
+    </div>
+
+    <div class="glass game-card">
+      <img src="images/black2.jpg">
+      <h3>Pokémon Black 2</h3>
+    </div>
+
+    <div class="glass game-card">
+      <img src="images/white2.jpg">
+      <h3>Pokémon White 2</h3>
+    </div>
+
+  </main>
+
+</div>
+
+<!-- Floating Switch Button -->
+<div class="switch-btn glass" onclick="togglePage()">
+  Switch Page
+</div>
+
+<script>
+
+function showPokemon() {
+  document.getElementById("welcome").classList.add("hidden");
+  document.getElementById("pokemonPage").classList.remove("hidden");
+}
+
+function showWelcome() {
+  document.getElementById("pokemonPage").classList.add("hidden");
+  document.getElementById("welcome").classList.remove("hidden");
+}
+
+function togglePage() {
+  const welcome = document.getElementById("welcome");
+  const pokemon = document.getElementById("pokemonPage");
+
+  if (welcome.classList.contains("hidden")) {
+    showWelcome();
+  } else {
+    showPokemon();
+  }
+}
+
+</script>
+
+</body>
+</html>
